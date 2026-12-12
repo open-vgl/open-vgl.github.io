@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src 'self' file:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning</title>
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/site.css?v=20261211-method">
+  <script defer src="static/content.js?v=20261123-results-clean"></script>
+  <script defer src="static/hero-chart.js?v=20261211-results"></script>
+  <script defer src="static/offline-data.js"></script>
+  <script defer src="static/offline-loader.js"></script>
+  <script defer src="static/offline-site.js?v=20261211-results"></script>
+  <script defer src="static/results-tabs.js?v=20261211-results"></script>
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true"><defs>
+    <symbol id="icon-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-paper" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="OpenVGL home"><span>OpenVGL</span></a>
+      <div class="nav-links"><a href="#overview">Abstract</a><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="hero-grid shell">
+        <div class="hero-content">
+          <h1 id="paper-title"><span class="wordmark">OpenVGL</span><span class="paper-title">Multi-view Pre-training Enables Efficient Visual Geometry Learning</span></h1>
+          <p class="hero-authors">
+            <span><a href="https://www.zhongxiaocong.com/" target="_blank" rel="noopener">Zhongxiao Cong</a><sup>*1</sup>,</span>
+            <span><a href="https://www.linkedin.com/in/alan-z-song/" target="_blank" rel="noopener">Alan Z. Song</a><sup>*2</sup>,</span>
+            <span><a href="https://andrewowens.com/" target="_blank" rel="noopener">Andrew Owens</a><sup>1</sup>,</span>
+            <span><a href="https://shubhtuls.github.io/" target="_blank" rel="noopener">Shubham Tulsiani</a><sup>2</sup></span>
+          </p>
+          <p class="hero-affiliations"><span><sup>1</sup>Cornell University,</span> <span><sup>2</sup>Carnegie Mellon University</span></p>
+          <p class="hero-note"><sup>*</sup>Equal contribution</p>
+          <!-- Paper / Code targets: set the two href values below. -->
+          <div class="hero-actions">
+            <a class="hero-button" href="#" data-link="paper"><svg class="icon" aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a>
+            <a class="hero-button" href="../code/README.md" data-link="code"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Code</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div id="hero-chart" class="hero-chart"></div>
+          <ul class="hero-legend" aria-label="Marker shapes">
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Open data &amp; training</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11"/></svg>Open data</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/></svg>Not fully open</li>
+          </ul>
+        </figure>
+        <p class="hero-tagline">A <strong>fully open recipe</strong> for visual geometry learning: pre-train on 4M unlabeled video clips, adapt with only 50K public 3D-labeled sequences, and match or outperform models trained on millions.</p>
+      </div>
+    </section>
+
+    <section class="teaser-section shell" id="video" aria-label="Overview video">
+      <video class="teaser-video" width="1920" height="1080"
+        src="assets/overview/openvgl-overview.mp4?v=20261212-draft7" poster="assets/overview/overview-poster.jpg?v=20261212-draft7"
+        controls autoplay muted loop playsinline preload="metadata"
+        aria-label="OpenVGL overview: prior models scale 3D labels; OpenVGL pre-trains on 4M unlabeled video clips, adapts with 50K public 3D-labeled sequences, and reaches state-of-the-art camera pose accuracy"></video>
+    </section>
+
+    <section class="overview shell" id="overview" aria-label="Abstract">
+      <details class="abstract-box">
+        <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Abstract</summary>
+        <div class="abstract-body">
+          <div class="abstract-copy">
+            <p>Feed-forward visual geometry models have steadily improved by training on ever-larger 3D-labeled datasets, with recent systems using millions of annotated sequences. However, such data is costly to obtain, and often proprietary, making these systems difficult to reproduce and study. We hypothesize that generalizable visual geometry prediction need not rely on large-scale 3D supervision, i.e., multi-view representations can be learned from abundant videos without 3D annotations, and then adapted for 3D prediction with a modest amount of labeled data.</p>
+            <p>Specifically, we pre-train a multi-view transformer on millions of clips from existing video datasets using dense correspondence prediction as the sole objective, and find that the learned features match or outperform those from other pre-training objectives across several downstream tasks, e.g., scene flow and robot action prediction. We then adapt this backbone using only 50K publicly available 3D-labeled sequences, and the resulting model, OpenVGL, matches or outperforms state-of-the-art models trained on millions of 3D-labeled sequences. OpenVGL thus provides a fully open and efficient recipe for visual geometry learning, which we hope allows the community to better study and improve these models.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="gallery-section section-space" id="gallery" aria-labelledby="gallery-title">
+      <div class="shell"><div class="section-heading"><h2 id="gallery-title">Gallery</h2></div>
+        <div class="filter-bar" id="gallery-filters" role="group" aria-label="Scene category"></div>
+        <div class="gallery-surface">
+          <div class="viewer-toolbar"><div><span class="model-tag" id="gallery-model">OpenVGL</span><span id="gallery-name">Sydney Opera House</span></div><div class="viewer-actions"><button id="gallery-reset" class="text-button" hidden><svg class="icon"><use href="#icon-reset"/></svg>Reset view</button><button class="text-button" id="gallery-expand"><svg class="icon"><use href="#icon-expand"/></svg>Expand</button></div></div>
+          <div id="gallery-stage" class="gallery-stage" aria-live="polite"></div>
+          <div class="input-tray"><div class="input-tray-heading"><span>Input views</span><span id="frame-count">Frames not yet added</span></div><div id="gallery-inputs" class="input-strip"></div></div>
+        </div>
+        <div id="scene-list" class="scene-list" role="group" aria-label="Choose a reconstruction"></div>
+      </div>
+    </section>
+
+    <section class="method-section section-space" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-heading"><h2 id="method-title">Method</h2></div>
+        <video id="pipeline-video" class="pipeline-video" width="1920" height="704"
+          data-src="assets/method/openvgl-pipeline.mp4?v=20261123-stage-circles" poster="assets/method/pipeline-poster.jpg?v=20261123-stage-circles"
+          controls muted loop playsinline preload="none"
+          aria-label="OpenVGL: learning from video and adapting to 3D, followed by the full training pipeline"></video>
+      </div>
+    </section>
+
+    <section class="results-section section-space" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-heading results-heading">
+          <h2 id="results-title">Results</h2>
+          <div class="results-toggle" role="tablist" aria-label="Result type">
+            <button type="button" role="tab" id="results-tab-qualitative" aria-controls="results-qualitative" aria-selected="true">Qualitative</button>
+            <button type="button" role="tab" id="results-tab-quantitative" aria-controls="results-quantitative" aria-selected="false" tabindex="-1">Quantitative</button>
+          </div>
+        </div>
+        <div id="results-qualitative" class="comparisons" role="tabpanel" aria-labelledby="results-tab-qualitative">
+          <div class="comparison-toolbar"><div id="comparison-filters" class="filter-bar" role="group" aria-label="Comparison categories"></div></div>
+          <div id="comparison-stage" class="comparison-stage" aria-live="polite"></div>
+          <div class="comparison-foot"><p id="comparison-caption"></p><button id="comparison-expand" class="text-button"><svg class="icon"><use href="#icon-expand"/></svg>Expand comparison</button></div>
+          <div id="comparison-scenes" class="scene-list" role="group" aria-label="Choose a comparison"></div>
+        </div>
+        <div id="results-quantitative" role="tabpanel" aria-labelledby="results-tab-quantitative" hidden>
+          <p class="results-summary">OpenVGL (Ours) matches or outperforms state-of-the-art models across a wide range of visual geometry tasks, using just 1.25% of VGGT-Ω’s and approximately 4% of DA3’s 3D-labeled sequences, with the full training pipeline requiring less than 25% of VGGT-Ω’s training budget and approximately 54% of DA3-Giant’s reported compute.</p>
+          <div id="results-panel" class="results-panel" role="region" aria-labelledby="table-title"><div class="table-intro"><h3 id="table-title">Average performance across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable results table"><table id="results-table"></table></div></div>
+          <div id="rankings-panel" class="results-panel rankings-panel" role="region" aria-labelledby="rankings-title"><div class="table-intro"><h3 id="rankings-title">Average rankings across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable average rankings"><table id="rankings-table"></table></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section shell" id="bibtex" aria-labelledby="bibtex-title">
+      <h2 id="bibtex-title">BibTeX</h2>
+      <pre class="bibtex-block" tabindex="0"><code>@article{cong2026openvgl,
+  title   = {OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning},
+  author  = {Cong, Zhongxiao and Song, Alan Z. and Owens, Andrew and Tulsiani, Shubham},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </section>
+
+    <section class="closing-section shell" id="acknowledgements" aria-labelledby="acknowledgements-title">
+      <h2 id="acknowledgements-title">Acknowledgements</h2>
+      <p>This research is based upon work supported in part by the Office of the Director of National Intelligence (ODNI), Intelligence Advanced Research Projects Activity (IARPA), via 56000026C0024. The views and conclusions contained herein are those of the authors and should not be interpreted as necessarily representing the official policies, either expressed or implied, of ODNI, IARPA, or the U.S. Government. The U.S. Government is authorized to reproduce and distribute reprints for governmental purposes notwithstanding any copyright annotation therein.</p>
+    </section>
+  </main>
+  <footer class="site-footer shell"><a class="brand" href="#top">OpenVGL</a><p>Multi-view Pre-training Enables Efficient Visual Geometry Learning</p></footer>
+  <dialog id="media-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">Reconstruction</h2><button id="dialog-close" class="icon-button" aria-label="Close expanded view"><svg class="icon"><use href="#icon-close"/></svg></button></div><div id="dialog-content"></div></dialog>
+</body>
+</html>
