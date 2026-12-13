@@ -8,13 +8,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src 'self' file:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning</title>
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/site.css?v=20261211-method">
+  <link rel="stylesheet" href="static/site.css?v=20261213i">
   <script defer src="static/content.js?v=20261123-results-clean"></script>
-  <script defer src="static/hero-chart.js?v=20261211-results"></script>
-  <script defer src="static/offline-data.js"></script>
-  <script defer src="static/offline-loader.js"></script>
-  <script defer src="static/offline-site.js?v=20261211-results"></script>
+  <script defer src="static/offline-data.js?v=20261213a"></script>
+  <script defer src="static/offline-loader.js?v=20261213a"></script>
+  <script defer src="static/offline-site.js?v=20261213b"></script>
   <script defer src="static/results-tabs.js?v=20261211-results"></script>
+  <script defer src="static/figures.js?v=20261213k"></script>
 </head>
 <body>
   <svg class="icon-defs" aria-hidden="true"><defs>
@@ -32,7 +32,7 @@
   <header class="site-header">
     <nav class="nav-wrap" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="OpenVGL home"><span>OpenVGL</span></a>
-      <div class="nav-links"><a href="#overview">Abstract</a><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a></div>
+      <div class="nav-links"><a href="#overview">Abstract</a><a href="#gallery">Gallery</a><a href="#pretraining">Pre-training</a><a href="#training">3D Training</a><a href="#results">Results</a></div>
     </nav>
   </header>
   <main id="main">
@@ -54,40 +54,27 @@
             <a class="hero-button" href="../code/README.md" data-link="code"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Code</a>
           </div>
         </div>
-        <figure class="hero-figure">
-          <div id="hero-chart" class="hero-chart"></div>
-          <ul class="hero-legend" aria-label="Marker shapes">
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Open data &amp; training</li>
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11"/></svg>Open data</li>
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/></svg>Not fully open</li>
-          </ul>
-        </figure>
+        <div class="hero-teaser" id="video">
+          <video class="teaser-video" width="1920" height="1080"
+            src="assets/overview/openvgl-teaser.mp4?v=20261212-teaser" poster="assets/overview/teaser-poster.jpg?v=20261212-teaser"
+            controls autoplay muted loop playsinline preload="metadata"
+            aria-label="OpenVGL teaser: 3D reconstructions from OpenVGL; prior models scale 3D labels, while OpenVGL pre-trains on 4M unlabeled video clips, adapts with 50K public 3D-labeled sequences, and reaches state-of-the-art camera pose accuracy with 80× fewer 3D labels"></video>
+          <details class="abstract-box" id="overview">
+            <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Abstract</summary>
+            <div class="abstract-body">
+              <div class="abstract-copy">
+                <p>Feed-forward visual geometry models have steadily improved by training on ever-larger 3D-labeled datasets, with recent systems using millions of annotated sequences. However, such data is costly to obtain, and often proprietary, making these systems difficult to reproduce and study. We hypothesize that generalizable visual geometry prediction need not rely on large-scale 3D supervision, i.e., multi-view representations can be learned from abundant videos without 3D annotations, and then adapted for 3D prediction with a modest amount of labeled data.</p>
+                <p>Specifically, we pre-train a multi-view transformer on millions of clips from existing video datasets using dense correspondence prediction as the sole objective, and find that the learned features match or outperform those from other pre-training objectives across several downstream tasks, e.g., scene flow and robot action prediction. We then adapt this backbone using only 50K publicly available 3D-labeled sequences, and the resulting model, OpenVGL, matches or outperforms state-of-the-art models trained on millions of 3D-labeled sequences. OpenVGL thus provides a fully open and efficient recipe for visual geometry learning, which we hope allows the community to better study and improve these models.</p>
+              </div>
+            </div>
+          </details>
+        </div>
         <p class="hero-tagline">A <strong>fully open recipe</strong> for visual geometry learning: pre-train on 4M unlabeled video clips, adapt with only 50K public 3D-labeled sequences, and match or outperform models trained on millions.</p>
       </div>
     </section>
 
-    <section class="teaser-section shell" id="video" aria-label="Overview video">
-      <video class="teaser-video" width="1920" height="1080"
-        src="assets/overview/openvgl-overview.mp4?v=20261212-draft7" poster="assets/overview/overview-poster.jpg?v=20261212-draft7"
-        controls autoplay muted loop playsinline preload="metadata"
-        aria-label="OpenVGL overview: prior models scale 3D labels; OpenVGL pre-trains on 4M unlabeled video clips, adapts with 50K public 3D-labeled sequences, and reaches state-of-the-art camera pose accuracy"></video>
-    </section>
-
-    <section class="overview shell" id="overview" aria-label="Abstract">
-      <details class="abstract-box">
-        <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Abstract</summary>
-        <div class="abstract-body">
-          <div class="abstract-copy">
-            <p>Feed-forward visual geometry models have steadily improved by training on ever-larger 3D-labeled datasets, with recent systems using millions of annotated sequences. However, such data is costly to obtain, and often proprietary, making these systems difficult to reproduce and study. We hypothesize that generalizable visual geometry prediction need not rely on large-scale 3D supervision, i.e., multi-view representations can be learned from abundant videos without 3D annotations, and then adapted for 3D prediction with a modest amount of labeled data.</p>
-            <p>Specifically, we pre-train a multi-view transformer on millions of clips from existing video datasets using dense correspondence prediction as the sole objective, and find that the learned features match or outperform those from other pre-training objectives across several downstream tasks, e.g., scene flow and robot action prediction. We then adapt this backbone using only 50K publicly available 3D-labeled sequences, and the resulting model, OpenVGL, matches or outperforms state-of-the-art models trained on millions of 3D-labeled sequences. OpenVGL thus provides a fully open and efficient recipe for visual geometry learning, which we hope allows the community to better study and improve these models.</p>
-          </div>
-        </div>
-      </details>
-    </section>
-
     <section class="gallery-section section-space" id="gallery" aria-labelledby="gallery-title">
       <div class="shell"><div class="section-heading"><h2 id="gallery-title">Gallery</h2></div>
-        <div class="filter-bar" id="gallery-filters" role="group" aria-label="Scene category"></div>
         <div class="gallery-surface">
           <div class="viewer-toolbar"><div><span class="model-tag" id="gallery-model">OpenVGL</span><span id="gallery-name">Sydney Opera House</span></div><div class="viewer-actions"><button id="gallery-reset" class="text-button" hidden><svg class="icon"><use href="#icon-reset"/></svg>Reset view</button><button class="text-button" id="gallery-expand"><svg class="icon"><use href="#icon-expand"/></svg>Expand</button></div></div>
           <div id="gallery-stage" class="gallery-stage" aria-live="polite"></div>
@@ -97,13 +84,24 @@
       </div>
     </section>
 
-    <section class="method-section section-space" id="method" aria-labelledby="method-title">
+    <section class="stage-section section-space" id="pretraining" aria-labelledby="pretraining-title">
       <div class="shell">
-        <div class="section-heading"><h2 id="method-title">Method</h2></div>
-        <video id="pipeline-video" class="pipeline-video" width="1920" height="704"
-          data-src="assets/method/openvgl-pipeline.mp4?v=20261123-stage-circles" poster="assets/method/pipeline-poster.jpg?v=20261123-stage-circles"
+        <div class="stage-heading"><p class="eyebrow">Stage 1 · 4M unlabeled video clips</p><h2 id="pretraining-title">Multi-view Pre-training</h2></div>
+        <p class="stage-lede">We pre-train a multi-view transformer on unlabeled video with a single objective, <strong>dense correspondence</strong>, and <strong>no 3D annotations</strong>. The video walks through the objective, how it compares with other pre-training objectives in-domain and zero-shot, and what the features learn.</p>
+        <video id="pipeline-video" class="teaser-video stage-video" width="1920" height="1080"
+          data-src="assets/method/openvgl-pretraining.mp4?v=20261213b" poster="assets/method/pretraining-poster.jpg?v=20261213b"
           controls muted loop playsinline preload="none"
-          aria-label="OpenVGL: learning from video and adapting to 3D, followed by the full training pipeline"></video>
+          aria-label="Multi-view pre-training: 4M unlabeled video clips, the dense correspondence objective, comparisons with other objectives and data scales in-domain and zero-shot, feature visualizations, and transfer to four downstream tasks"></video>
+      </div>
+    </section>
+
+    <section class="stage-section stage-section-alt section-space" id="training" aria-labelledby="training-title">
+      <div class="shell">
+        <div class="stage-heading"><p class="eyebrow">Stage 2 · 50K public 3D-labeled sequences</p><h2 id="training-title">Visual Geometry Learning</h2></div>
+        <p class="stage-lede">We keep the pre-trained backbone, replace the correspondence head with a <strong>geometry head</strong> and a <strong>camera head</strong>, and train on <strong>only 50K public 3D-labeled sequences</strong>, about 1.25% of what VGGT-Ω uses. The 3D stage takes 2.3K H100 GPU-hours. The video shows how the backbone is carried over, how each design choice was made, and what multi-view pre-training changes in the reconstructions.</p>
+        <video id="training-video" class="teaser-video stage-video" width="1920" height="1080"
+          data-src="assets/method/openvgl-training.mp4?v=20261213c" poster="assets/method/training-poster.jpg?v=20261213a"
+          controls muted loop playsinline preload="none" aria-label="Visual geometry learning: the pre-trained backbone carried into the 3D model, the design chosen one step at a time, and reconstructions with and without multi-view pre-training."></video>
       </div>
     </section>
 
@@ -117,15 +115,29 @@
           </div>
         </div>
         <div id="results-qualitative" class="comparisons" role="tabpanel" aria-labelledby="results-tab-qualitative">
-          <div class="comparison-toolbar"><div id="comparison-filters" class="filter-bar" role="group" aria-label="Comparison categories"></div></div>
           <div id="comparison-stage" class="comparison-stage" aria-live="polite"></div>
           <div class="comparison-foot"><p id="comparison-caption"></p><button id="comparison-expand" class="text-button"><svg class="icon"><use href="#icon-expand"/></svg>Expand comparison</button></div>
           <div id="comparison-scenes" class="scene-list" role="group" aria-label="Choose a comparison"></div>
         </div>
         <div id="results-quantitative" role="tabpanel" aria-labelledby="results-tab-quantitative" hidden>
           <p class="results-summary">OpenVGL (Ours) matches or outperforms state-of-the-art models across a wide range of visual geometry tasks, using just 1.25% of VGGT-Ω’s and approximately 4% of DA3’s 3D-labeled sequences, with the full training pipeline requiring less than 25% of VGGT-Ω’s training budget and approximately 54% of DA3-Giant’s reported compute.</p>
-          <div id="results-panel" class="results-panel" role="region" aria-labelledby="table-title"><div class="table-intro"><h3 id="table-title">Average performance across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable results table"><table id="results-table"></table></div></div>
-          <div id="rankings-panel" class="results-panel rankings-panel" role="region" aria-labelledby="rankings-title"><div class="table-intro"><h3 id="rankings-title">Average rankings across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable average rankings"><table id="rankings-table"></table></div></div>
+          <article class="stage-card result-card">
+            <h3>Average performance across datasets</h3>
+            <p>One metric per task, and higher is better in all four. Baselines are ordered by their number of 3D-labeled training sequences, with OpenVGL last. The best and second-best values in each chart are colored.</p>
+            <div id="fig-results"></div>
+          </article>
+          <article class="stage-card result-card">
+            <h3>Average rank across datasets</h3>
+            <p>Methods are ranked on every dataset and metric, and the ranks are averaged, so one large gain on a single dataset cannot dominate. Rank 1 is at the rim: a larger shape is better.</p>
+            <div id="fig-rankings"></div>
+          </article>
+          <details class="table-view">
+            <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Show the numbers as tables</summary>
+            <div class="table-view-body">
+              <div id="results-panel" class="results-panel" role="region" aria-labelledby="table-title"><div class="table-intro"><h3 id="table-title">Average performance across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable results table"><table id="results-table"></table></div></div>
+              <div id="rankings-panel" class="results-panel rankings-panel" role="region" aria-labelledby="rankings-title"><div class="table-intro"><h3 id="rankings-title">Average rankings across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable average rankings"><table id="rankings-table"></table></div></div>
+            </div>
+          </details>
         </div>
       </div>
     </section>

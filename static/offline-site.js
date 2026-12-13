@@ -56121,6 +56121,7 @@ class PointCloudViewer {
       <div class="cloud-controls">
         <label class="point-size-control">Point size <input type="range" min="0.01" max="3" step="0.01" value="${this.multiplier}" aria-label="Point size"><output>${this.multiplier.toFixed(2)}×</output></label>
         <span class="cloud-hint">Drag to rotate, scroll to zoom, right-drag to pan</span>
+        <button class="text-button cloud-cameras" type="button" aria-pressed="true" hidden>Cameras</button>
         <button class="text-button cloud-reset" type="button">Reset view</button>
       </div>`;
     this.viewport = host.querySelector('.cloud-viewport');
@@ -56134,6 +56135,8 @@ class PointCloudViewer {
       this.draw();
     });
     host.querySelector('.cloud-reset').addEventListener('click', () => this.reset());
+    this.cameraToggle = host.querySelector('.cloud-cameras');
+    this.cameraToggle.addEventListener('click', () => this.setCamerasVisible(this.cameraToggle.getAttribute('aria-pressed') !== 'true'));
     if (options.hideControls) host.querySelector('.cloud-controls').hidden = true;
     this.start().catch(error => {
       if (this.disposed || error.name === 'AbortError') return;
@@ -56225,6 +56228,9 @@ class PointCloudViewer {
     this.resizeObserver.observe(this.viewport);
     this.resize();
     this.options.onReady?.(this);
+    if (this.meta.cameras && !this.options.hideControls) {
+      this.loadCameras(signal).catch(error => { if (!this.disposed && error.name !== 'AbortError') console.error('Camera frustums:', error); });
+    }
     let loaded = 0;
     for (const chunk of this.meta.chunks) {
       if (!/^assets\/(?:gallery\/[a-z0-9-]+|comparisons\/[a-z0-9-]+\/[a-z0-9-]+)\/points-\d+\.bin\.gz$/.test(chunk.file)) throw new Error('Invalid point-cloud path.');
@@ -56266,6 +56272,54 @@ class PointCloudViewer {
     this.host.dataset.status = 'ready';
     this.loading.hidden = true;
     this.options.onLoaded?.(this);
+  }
+
+  // Predicted cameras: one wireframe frustum per input frame, with that frame's image on its far plane.
+  // cameras.json lists, in the cloud's own coordinates (x right, y up, z forward), each camera's centre C,
+  // its right / up / forward axes as the rows of R, its focal length f in pixels and its image size.
+  async loadCameras(signal) {
+    if (!/^assets\/gallery\/[a-z0-9-]+\/cameras\.json$/.test(this.meta.cameras)) throw new Error('Invalid camera path.');
+    const data = await (await fetchLocal(this.meta.cameras, signal)).json();
+    if (this.disposed || !Array.isArray(data.cameras) || !data.cameras.length) return;
+    const depth = (data.frustumScale || 0.07) * this.view.depthMedian;
+    const flip = v => new THREE.Vector3(v[0], v[1], -v[2]);
+    const edges = new THREE.LineBasicMaterial({ color: 0x2458df, toneMapped: false });
+    const loader = new THREE.TextureLoader();
+    this.cameraDepth = depth;
+    this.cameraRigs = [];
+    this.cameraGroup = new THREE.Group();
+    this.cameraAssets = [edges];
+    for (const camera of data.cameras) {
+      if (!/^data:image\/(?:jpeg|png|webp);base64,/.test(camera.image)) throw new Error('Camera images must be embedded.');
+      const centre = flip(camera.C), right = flip(camera.R[0]), up = flip(camera.R[1]), forward = flip(camera.R[2]);
+      const halfWidth = depth * camera.width / (2 * camera.f), halfHeight = depth * camera.height / (2 * camera.f);
+      const corner = (x, y) => centre.clone().addScaledVector(forward, depth).addScaledVector(right, x * halfWidth).addScaledVector(up, y * halfHeight);
+      const bl = corner(-1, -1), br = corner(1, -1), tr = corner(1, 1), tl = corner(-1, 1);
+      const wire = new THREE.BufferGeometry().setFromPoints([centre, tl, centre, tr, centre, br, centre, bl, tl, tr, tr, br, br, bl, bl, tl]);
+      const plane = new THREE.BufferGeometry();
+      plane.setAttribute('position', new THREE.Float32BufferAttribute([bl, br, tr, tl].flatMap(v => v.toArray()), 3));
+      plane.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+      plane.setIndex([0, 1, 2, 0, 2, 3]);
+      const texture = loader.load(camera.image, () => this.draw());
+      texture.colorSpace = THREE.SRGBColorSpace;
+      const picture = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, toneMapped: false });
+      const rig = new THREE.Group();
+      rig.add(new THREE.Mesh(plane, picture), new THREE.LineSegments(wire, edges));
+      rig.children.forEach(child => { child.frustumCulled = false; });
+      this.cameraGroup.add(rig);
+      this.cameraRigs.push({ rig, centre });
+      this.cameraAssets.push(wire, plane, texture, picture);
+    }
+    this.world.add(this.cameraGroup);
+    this.cameraToggle.hidden = false;
+    this.host.dataset.cameras = String(data.cameras.length);
+    this.draw();
+  }
+
+  setCamerasVisible(visible) {
+    this.cameraToggle.setAttribute('aria-pressed', String(visible));
+    if (this.cameraGroup) this.cameraGroup.visible = visible;
+    this.draw();
   }
 
   resize() {
@@ -56331,6 +56385,8 @@ class PointCloudViewer {
     this.pendingFrame = requestAnimationFrame(() => {
       this.pendingFrame = 0;
       if (!this.disposed) {
+        // a frustum the viewpoint sits inside would fill the screen with its own image, so it steps aside
+        for (const { rig, centre } of this.cameraRigs || []) rig.visible = this.camera.position.distanceTo(centre) > 1.6 * this.cameraDepth;
         this.renderer.render(this.world, this.camera);
         this.host.dataset.viewRevision = String(Number(this.host.dataset.viewRevision || 0) + 1);
         this.host.dataset.viewState = JSON.stringify(this.viewState());
@@ -56346,6 +56402,7 @@ class PointCloudViewer {
     this.resizeObserver?.disconnect();
     this.controls?.dispose();
     this.geometries.forEach(geometry => geometry.dispose());
+    (this.cameraAssets || []).forEach(asset => asset.dispose());
     this.material?.dispose();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
@@ -56618,7 +56675,10 @@ function renderTeaser() {
 }
 
 function renderPipeline() {
-  const video = $("#pipeline-video");
+  for (const video of document.querySelectorAll("video.stage-video[data-src]")) lazyStageVideo(video);
+}
+
+function lazyStageVideo(video) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let visible = false;
   let shouldPlay = !reducedMotion.matches;
@@ -56648,6 +56708,7 @@ function renderPipeline() {
 
 function renderFilters() {
   const bar = $("#gallery-filters");
+  if (!bar) return;
   for (const category of content.categories) {
     const button = element("button", "", category);
     button.type = "button";
@@ -56834,7 +56895,7 @@ renderTeaser();
 renderPipeline();
 renderFilters();
 renderGallery();
-for (const category of content.categories) {
+for (const category of $('#comparison-filters') ? content.categories : []) {
   const button = element('button', '', category);
   button.type = 'button';
   button.dataset.category = category;

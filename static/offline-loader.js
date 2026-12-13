@@ -26,7 +26,7 @@
       signal?.throwIfAborted();
       const key = keyFor(path);
       if (json[key]) return new Response(JSON.stringify(json[key]));
-      if (!/^assets\/(?:gallery\/[a-z0-9-]+|comparisons\/[a-z0-9-]+\/[a-z0-9-]+)\/points-\d+\.bin\.gz$/.test(key)) {
+      if (!/^assets\/(?:(?:gallery\/[a-z0-9-]+|comparisons\/[a-z0-9-]+\/[a-z0-9-]+)\/points-\d+\.bin\.gz|gallery\/[a-z0-9-]+\/cameras\.json)$/.test(key)) {
         throw new Error('Invalid local scene path.');
       }
       let request = pending.get(key);
