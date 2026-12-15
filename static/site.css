@@ -368,6 +368,7 @@ thead tr:nth-child(2) th:first-child{position:static;padding-left:16px;box-shado
 .closing-section{padding-bottom:72px}
 .closing-section h2{margin-bottom:24px}
 .closing-section p{color:#4c586e;font-size:1.0625rem;line-height:1.8}
+.closing-section p+p{margin-top:16px}
 .bibtex-block{margin:0;padding:22px 26px;border:1px solid var(--line);border-radius:14px;background:var(--pale);overflow-x:auto;color:#2b3852;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9rem;line-height:1.7;tab-size:2}
 .bibtex-block code{font:inherit}
 .site-footer{border-top:1px solid #e7ebf3}

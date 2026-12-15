@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src 'self' file:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning</title>
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/site.css?v=20261213i">
+  <link rel="stylesheet" href="static/site.css?v=20261215a">
   <script defer src="static/content.js?v=20261123-results-clean"></script>
   <script defer src="static/offline-data.js?v=20261213a"></script>
   <script defer src="static/offline-loader.js?v=20261213a"></script>
@@ -56,7 +56,7 @@
         </div>
         <div class="hero-teaser" id="video">
           <video class="teaser-video" width="1920" height="1080"
-            src="assets/overview/openvgl-teaser.mp4?v=20261212-teaser" poster="assets/overview/teaser-poster.jpg?v=20261212-teaser"
+            src="assets/overview/openvgl-teaser.mp4?v=20261214a" poster="assets/overview/teaser-poster.jpg?v=20261212-teaser"
             controls autoplay muted loop playsinline preload="metadata"
             aria-label="OpenVGL teaser: 3D reconstructions from OpenVGL; prior models scale 3D labels, while OpenVGL pre-trains on 4M unlabeled video clips, adapts with 50K public 3D-labeled sequences, and reaches state-of-the-art camera pose accuracy with 80× fewer 3D labels"></video>
           <details class="abstract-box" id="overview">
@@ -87,21 +87,21 @@
     <section class="stage-section section-space" id="pretraining" aria-labelledby="pretraining-title">
       <div class="shell">
         <div class="stage-heading"><p class="eyebrow">Stage 1 · 4M unlabeled video clips</p><h2 id="pretraining-title">Multi-view Pre-training</h2></div>
-        <p class="stage-lede">We pre-train a multi-view transformer on unlabeled video with a single objective, <strong>dense correspondence</strong>, and <strong>no 3D annotations</strong>. The video walks through the objective, how it compares with other pre-training objectives in-domain and zero-shot, and what the features learn.</p>
+        <p class="stage-lede">We pre-train a multi-view transformer on unlabeled video with a single objective, <strong>dense correspondence</strong>, and <strong>no 3D annotations</strong>. The clips come from 13 existing video datasets across four domains, and only their RGB frames are used. The video walks through the data, the objective, how it compares with other pre-training objectives in-domain and zero-shot, and what the features learn.</p>
         <video id="pipeline-video" class="teaser-video stage-video" width="1920" height="1080"
-          data-src="assets/method/openvgl-pretraining.mp4?v=20261213b" poster="assets/method/pretraining-poster.jpg?v=20261213b"
+          data-src="assets/method/openvgl-pretraining.mp4?v=20261214a" poster="assets/method/pretraining-poster.jpg?v=20261213b"
           controls muted loop playsinline preload="none"
-          aria-label="Multi-view pre-training: 4M unlabeled video clips, the dense correspondence objective, comparisons with other objectives and data scales in-domain and zero-shot, feature visualizations, and transfer to four downstream tasks"></video>
+          aria-label="Multi-view pre-training: 4M unlabeled video clips and the datasets they come from, the dense correspondence objective, comparisons with other objectives and data scales in-domain and zero-shot, feature visualizations, and transfer to four downstream tasks"></video>
       </div>
     </section>
 
     <section class="stage-section stage-section-alt section-space" id="training" aria-labelledby="training-title">
       <div class="shell">
         <div class="stage-heading"><p class="eyebrow">Stage 2 · 50K public 3D-labeled sequences</p><h2 id="training-title">Visual Geometry Learning</h2></div>
-        <p class="stage-lede">We keep the pre-trained backbone, replace the correspondence head with a <strong>geometry head</strong> and a <strong>camera head</strong>, and train on <strong>only 50K public 3D-labeled sequences</strong>, about 1.25% of what VGGT-Ω uses. The 3D stage takes 2.3K H100 GPU-hours. The video shows how the backbone is carried over, how each design choice was made, and what multi-view pre-training changes in the reconstructions.</p>
+        <p class="stage-lede">We keep the pre-trained backbone, replace the correspondence head with a <strong>geometry head</strong> and a <strong>camera head</strong>, and train on <strong>only 50K public 3D-labeled sequences</strong>, about 1.25% of what VGGT-Ω uses. The 3D stage takes 2.3K H100 GPU-hours. The video shows how the backbone is carried over, the 16 public datasets the 50K sequences come from, and what multi-view pre-training changes in the reconstructions.</p>
         <video id="training-video" class="teaser-video stage-video" width="1920" height="1080"
-          data-src="assets/method/openvgl-training.mp4?v=20261213c" poster="assets/method/training-poster.jpg?v=20261213a"
-          controls muted loop playsinline preload="none" aria-label="Visual geometry learning: the pre-trained backbone carried into the 3D model, the design chosen one step at a time, and reconstructions with and without multi-view pre-training."></video>
+          data-src="assets/method/openvgl-training.mp4?v=20261214a" poster="assets/method/training-poster.jpg?v=20261213a"
+          controls muted loop playsinline preload="none" aria-label="Visual geometry learning: the pre-trained backbone carried into the 3D model, the 16 public datasets behind the 50K training sequences compared with the data other models use, and results and reconstructions with and without multi-view pre-training."></video>
       </div>
     </section>
 
@@ -155,6 +155,7 @@
     <section class="closing-section shell" id="acknowledgements" aria-labelledby="acknowledgements-title">
       <h2 id="acknowledgements-title">Acknowledgements</h2>
       <p>This research is based upon work supported in part by the Office of the Director of National Intelligence (ODNI), Intelligence Advanced Research Projects Activity (IARPA), via 56000026C0024. The views and conclusions contained herein are those of the authors and should not be interpreted as necessarily representing the official policies, either expressed or implied, of ODNI, IARPA, or the U.S. Government. The U.S. Government is authorized to reproduce and distribute reprints for governmental purposes notwithstanding any copyright annotation therein.</p>
+      <p>This work was supported by an NVIDIA academic grant. This work used Bridges-2 at Pittsburgh Supercomputing Center through allocation CIS250061 from the Advanced Cyberinfrastructure Coordination Ecosystem: Services &amp; Support (ACCESS) program, which is supported by National Science Foundation grants #2138259, #2138286, #2138307, #2137603, and #2138296.</p>
     </section>
   </main>
   <footer class="site-footer shell"><a class="brand" href="#top">OpenVGL</a><p>Multi-view Pre-training Enables Efficient Visual Geometry Learning</p></footer>
