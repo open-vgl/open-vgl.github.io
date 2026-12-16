@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src 'self' file:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning</title>
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/site.css?v=20261215b">
+  <link rel="stylesheet" href="static/site.css?v=20261216a">
   <script defer src="static/content.js?v=20261215p3"></script>
   <script defer src="static/offline-data.js?v=20261213a"></script>
   <script defer src="static/offline-loader.js?v=20261213a"></script>
@@ -51,7 +51,7 @@
           <!-- Paper / Code targets: set the two href values below. -->
           <div class="hero-actions">
             <a class="hero-button" href="paper.pdf" data-link="paper"><svg class="icon" aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a>
-            <a class="hero-button" href="../code/README.md" data-link="code"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Code</a>
+            <a class="hero-button" href="https://github.com/alansong1322/OpenVGL" data-link="code"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Code</a>
           </div>
         </div>
         <div class="hero-teaser" id="video">
@@ -59,6 +59,7 @@
             src="assets/overview/openvgl-teaser.mp4?v=20261215-short3" poster="assets/overview/teaser-poster.jpg?v=20261215-short"
             controls autoplay muted loop playsinline preload="metadata"
             aria-label="OpenVGL teaser: a 3D reconstruction from OpenVGL, a fully open 3D reconstruction pipeline; prior models scale up 3D-labeled data, which is often proprietary, while OpenVGL reaches state-of-the-art camera pose accuracy with 80× fewer 3D labels; its two stages, pre-training on 4M unlabeled video clips and training on 50K public 3D-labeled sequences; more reconstructions"></video>
+          <p class="hero-tagline">A <strong>fully open recipe</strong> for visual geometry learning: pre-train on 4M unlabeled video clips, adapt with only 50K public 3D-labeled sequences, and match or outperform models trained on millions of 3D-labeled sequences.</p>
           <details class="abstract-box" id="overview">
             <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Abstract</summary>
             <div class="abstract-body">
@@ -69,7 +70,6 @@
             </div>
           </details>
         </div>
-        <p class="hero-tagline">A <strong>fully open recipe</strong> for visual geometry learning: pre-train on 4M unlabeled video clips, adapt with only 50K public 3D-labeled sequences, and match or outperform models trained on millions.</p>
       </div>
     </section>
 
@@ -89,7 +89,7 @@
         <div class="stage-heading"><p class="eyebrow">Stage 1 · 4M unlabeled video clips</p><h2 id="pretraining-title">Multi-view Pre-training</h2></div>
         <p class="stage-lede">We pre-train a multi-view transformer on unlabeled video with a single objective, <strong>dense correspondence</strong>, and <strong>no 3D annotations</strong>. The clips come from 13 existing video datasets across four domains, and only their RGB frames are used. The video walks through the data, the objective, how it compares with other pre-training objectives in-domain and zero-shot, and what the features learn.</p>
         <video id="pipeline-video" class="teaser-video stage-video" width="1920" height="1080"
-          data-src="assets/method/openvgl-pretraining.mp4?v=20261214a" poster="assets/method/pretraining-poster.jpg?v=20261213b"
+          data-src="assets/method/openvgl-pretraining.mp4?v=20261216b" poster="assets/method/pretraining-poster.jpg?v=20261213b"
           controls muted loop playsinline preload="none"
           aria-label="Multi-view pre-training: 4M unlabeled video clips and the datasets they come from, the dense correspondence objective, comparisons with other objectives and data scales in-domain and zero-shot, feature visualizations, and transfer to four downstream tasks"></video>
       </div>

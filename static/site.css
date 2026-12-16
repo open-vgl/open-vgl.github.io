@@ -513,3 +513,5 @@ thead tr:nth-child(2) th:first-child{position:static;padding-left:16px;box-shado
 /* Results tables: a rule above the concurrent methods, as in the paper's appendix table */
 tbody tr:not(.concurrent-row)+tr.concurrent-row td{border-top:1px solid #ccd5e3}
 .table-view-body .table-note{padding:0 6px;border-top:0}
+/* The tagline sits between the teaser video and the abstract */
+.hero-teaser .hero-tagline{margin:4px auto}
