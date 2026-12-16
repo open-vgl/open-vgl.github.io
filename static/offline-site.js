@@ -56850,13 +56850,13 @@ function renderTable(key, selector = '#results-panel') {
     head.append(first);
   }
   const body = document.createElement("tbody");
-  const ranks = config.directions?.map((direction, index) => direction
-    ? [...new Set(config.rows.map(row => Number(row.values[index])))].sort((a, b) => direction * (a - b)) : []);
+  /* Rank = 1 + the number of strictly better values, so tied values share a rank and the next one is skipped, as the paper highlights them. */
+  const ranks = config.directions?.map((direction, index) => direction ? config.rows.map(row => Number(row.values[index])) : []);
   for (const row of config.rows) {
-    const tr = element("tr", row.ours ? "ours-row" : "");
+    const tr = element("tr", row.ours ? "ours-row" : row.concurrent ? "concurrent-row" : "");
     tr.append(element("td", "", row.name));
     row.values.forEach((value, index) => {
-      const rank = ranks && config.directions[index] ? ranks[index].indexOf(Number(value)) + 1 : 0;
+      const rank = ranks && config.directions[index] ? 1 + ranks[index].filter(other => config.directions[index] * (other - Number(value)) < 0).length : 0;
       const cell = element('td', rank > 0 && rank <= 3 ? `rank-${rank}` : '', value == null ? '—' : String(value));
       tr.append(cell);
     });
@@ -56963,6 +56963,6 @@ const comparisonObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '150px' });
 comparisonObserver.observe($('#comparison-stage'));
 renderTable("geometry");
-renderTable("rankings", "#rankings-panel");
+if ($("#rankings-panel")) renderTable("rankings", "#rankings-panel");
 
 }());

@@ -57,12 +57,11 @@
     figure.append(caption);
     const values = spec.rows.map(row => row.value);
     const max = Math.max(...values);
-    const top = [...new Set(values)].sort((a, b) => b - a).slice(0, 2);      // best, second best
     const list = el('div', 'bars-rows');
     list.setAttribute('role', 'list');
     for (const row of spec.rows) {
       const shown = row.text || row.value.toFixed(spec.digits);
-      const rank = RANKS[top.indexOf(row.value)];
+      const rank = RANKS[values.filter(value => value > row.value).length];   // best, second best; tied values share a rank
       const line = el('div', `bar-row is-${row.kind || 'base'}${rank ? ' is-' + rank[0] : ''}`);
       line.setAttribute('role', 'listitem');
       line.setAttribute('aria-label', `${row.label}${row.sub ? ', ' + row.sub : ''}: ${shown}${spec.unit || ''}${rank ? ', ' + rank[2].toLowerCase() : ''}`);
@@ -105,7 +104,7 @@
   /* ---------- Results: Table 6 and the average-rank table ---------- */
 
   /* The bar charts show one higher-is-better metric per task; the spider chart uses all eight columns. */
-  const HEADLINE = [2, 4, 6, 8];       // camera AUC@30 (static, dynamic), depth δ₁.₂₅, geometry F@5%
+  const HEADLINE = [2, 4, 6, 8];       // camera AUC@30 (static, dynamic; the user's choice over AUC@3), depth δ₁.₂₅, geometry F@5%
   const METRICS = [
     { column: 1, group: 'Static camera', title: 'AUC@3', digits: 2, unit: '%' },
     { column: 2, group: 'Static camera', title: 'AUC@30', digits: 2, unit: '%' },
@@ -118,20 +117,25 @@
   ];
 
   function modelRows(table) {
-    const rows = table.rows.map(row => ({ name: row.name.replace(' (Ours)', ''), data: row.values[0], ours: !!row.ours, values: row.values }));
-    return rows.filter(row => row.ours).concat(rows.filter(row => !row.ours));   // OpenVGL first, then by 3D-label count
+    const rows = table.rows.map(row => ({ name: row.name.replace(' (Ours)', ''), data: row.values[0], ours: !!row.ours, concurrent: !!row.concurrent, values: row.values }));
+    return rows.filter(row => row.ours).concat(rows.filter(row => !row.ours));   // OpenVGL first, then the table's order
   }
+
+  /* Every method in the paper's table now has a sequence count; "Unknown" is still handled in case one is missing. */
+  const counted = row => row.data !== 'Unknown';
+  const labelNote = row => (counted(row) ? `${row.data} 3D-labeled training sequences` : 'Number of 3D-labeled training sequences not reported')
+    + (row.concurrent ? ' · concurrent work' : '');
 
   function resultBars(table) {
     const rows = modelRows(table);
-    rows.push(rows.shift());                                  // baselines by 3D-label count, OpenVGL last
+    rows.push(rows.shift());                                  // the nine baselines by 3D-label count, OpenVGL last
     const wrap = el('div', 'bars-ranked');
     const grid = el('div', 'bars-grid bars-grid-2 bars-results');
     for (const metric of METRICS.filter(metric => HEADLINE.includes(metric.column))) {
       grid.append(barPanel({
         title: `${metric.group} · ${metric.title}`, digits: metric.digits, unit: metric.unit,
         rows: rows.map(row => ({ label: row.name, sub: row.data, kind: row.ours ? 'ours' : 'base', value: Number(row.values[metric.column]), text: row.values[metric.column],
-          note: `${row.data} 3D-labeled training sequences` }))
+          note: labelNote(row) }))
       }));
     }
     wrap.append(legend([['first', 'Best'], ['second', 'Second best'], ['rest', 'Others']]), grid);
@@ -213,12 +217,13 @@
       const wins = METRICS.filter(metric => Number(ours.values[metric.column]) < Number(picked.values[metric.column])).length;
       const ties = METRICS.filter(metric => Number(ours.values[metric.column]) === Number(picked.values[metric.column])).length;
       key.replaceChildren();
-      for (const [kind, text] of [['ours', `OpenVGL · ${ours.data} 3D-labeled sequences`], ['picked', `${picked.name} · ${picked.data}`], ['context', 'Other baselines']]) {
+      for (const [kind, text] of [['ours', `OpenVGL · ${ours.data} 3D-labeled sequences`], ['picked', `${picked.name} · ${counted(picked) ? picked.data : 'count not reported'}`], ['context', 'Other baselines']]) {
         const item = el('li', '', text);
         item.prepend(el('i', `swatch is-${kind}`));
         key.append(item);
       }
-      readout.textContent = `OpenVGL ranks better on ${wins} of ${METRICS.length} metrics${ties ? ` and ties on ${ties}` : ''}, with ${ours.data} 3D-labeled sequences against ${picked.data}.`;
+      readout.textContent = `OpenVGL ranks better on ${wins} of ${METRICS.length} metrics${ties ? ` and ties on ${ties}` : ''}, with ${ours.data} 3D-labeled sequences`
+        + (counted(picked) ? ` against ${picked.data}.` : `. ${picked.name} does not report its count.`);
       chart.setAttribute('aria-label', `Average rank across datasets on eight metrics. ${readout.textContent}`);
     }
 
@@ -232,7 +237,7 @@
     }
     side.append(chips, key, readout);
     wrap.append(chart, side);
-    select(others[others.length - 1].name);                   // start against the baseline with the most 3D labels
+    select((others.filter(row => !row.concurrent).pop() || others[others.length - 1]).name);   // start against the baseline with the most 3D labels
     return wrap;
   }
 

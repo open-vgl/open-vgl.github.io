@@ -8,13 +8,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src 'self' file:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning</title>
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/site.css?v=20261215a">
-  <script defer src="static/content.js?v=20261123-results-clean"></script>
+  <link rel="stylesheet" href="static/site.css?v=20261215b">
+  <script defer src="static/content.js?v=20261215p3"></script>
   <script defer src="static/offline-data.js?v=20261213a"></script>
   <script defer src="static/offline-loader.js?v=20261213a"></script>
-  <script defer src="static/offline-site.js?v=20261213b"></script>
+  <script defer src="static/offline-site.js?v=20261215d"></script>
   <script defer src="static/results-tabs.js?v=20261211-results"></script>
-  <script defer src="static/figures.js?v=20261213k"></script>
+  <script defer src="static/figures.js?v=20261215p6"></script>
 </head>
 <body>
   <svg class="icon-defs" aria-hidden="true"><defs>
@@ -56,9 +56,9 @@
         </div>
         <div class="hero-teaser" id="video">
           <video class="teaser-video" width="1920" height="1080"
-            src="assets/overview/openvgl-teaser.mp4?v=20261214a" poster="assets/overview/teaser-poster.jpg?v=20261212-teaser"
+            src="assets/overview/openvgl-teaser.mp4?v=20261215-short3" poster="assets/overview/teaser-poster.jpg?v=20261215-short"
             controls autoplay muted loop playsinline preload="metadata"
-            aria-label="OpenVGL teaser: 3D reconstructions from OpenVGL; prior models scale 3D labels, while OpenVGL pre-trains on 4M unlabeled video clips, adapts with 50K public 3D-labeled sequences, and reaches state-of-the-art camera pose accuracy with 80× fewer 3D labels"></video>
+            aria-label="OpenVGL teaser: a 3D reconstruction from OpenVGL, a fully open 3D reconstruction pipeline; prior models scale up 3D-labeled data, which is often proprietary, while OpenVGL reaches state-of-the-art camera pose accuracy with 80× fewer 3D labels; its two stages, pre-training on 4M unlabeled video clips and training on 50K public 3D-labeled sequences; more reconstructions"></video>
           <details class="abstract-box" id="overview">
             <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Abstract</summary>
             <div class="abstract-body">
@@ -98,10 +98,10 @@
     <section class="stage-section stage-section-alt section-space" id="training" aria-labelledby="training-title">
       <div class="shell">
         <div class="stage-heading"><p class="eyebrow">Stage 2 · 50K public 3D-labeled sequences</p><h2 id="training-title">Visual Geometry Learning</h2></div>
-        <p class="stage-lede">We keep the pre-trained backbone, replace the correspondence head with a <strong>geometry head</strong> and a <strong>camera head</strong>, and train on <strong>only 50K public 3D-labeled sequences</strong>, about 1.25% of what VGGT-Ω uses. The 3D stage takes 2.3K H100 GPU-hours. The video shows how the backbone is carried over, the 16 public datasets the 50K sequences come from, and what multi-view pre-training changes in the reconstructions.</p>
+        <p class="stage-lede">We keep the pre-trained backbone, replace the correspondence head with a <strong>geometry head</strong> and a <strong>camera head</strong>, and train on <strong>only 50K public 3D-labeled sequences</strong>, about 1.25% of what VGGT-Ω uses. The 3D stage takes 2.6K H100 GPU-hours. The video shows how the backbone is carried over, the 16 public datasets the 50K sequences come from, what multi-view pre-training changes in the reconstructions, and how the final model compares with nine recent models on cameras, depth and 3D geometry.</p>
         <video id="training-video" class="teaser-video stage-video" width="1920" height="1080"
-          data-src="assets/method/openvgl-training.mp4?v=20261214a" poster="assets/method/training-poster.jpg?v=20261213a"
-          controls muted loop playsinline preload="none" aria-label="Visual geometry learning: the pre-trained backbone carried into the 3D model, the 16 public datasets behind the 50K training sequences compared with the data other models use, and results and reconstructions with and without multi-view pre-training."></video>
+          data-src="assets/method/openvgl-training.mp4?v=20261215h" poster="assets/method/training-poster.jpg?v=20261213a"
+          controls muted loop playsinline preload="none" aria-label="Visual geometry learning: the pre-trained backbone carried into the 3D model, the 16 public datasets behind the 50K training sequences compared with the data other models use, results and reconstructions with and without multi-view pre-training, and the final model compared with nine recent models on camera pose, depth and 3D geometry."></video>
       </div>
     </section>
 
@@ -120,10 +120,10 @@
           <div id="comparison-scenes" class="scene-list" role="group" aria-label="Choose a comparison"></div>
         </div>
         <div id="results-quantitative" role="tabpanel" aria-labelledby="results-tab-quantitative" hidden>
-          <p class="results-summary">OpenVGL (Ours) matches or outperforms state-of-the-art models across a wide range of visual geometry tasks, using just 1.25% of VGGT-Ω’s and approximately 4% of DA3’s 3D-labeled sequences, with the full training pipeline requiring less than 25% of VGGT-Ω’s training budget and approximately 54% of DA3-Giant’s reported compute.</p>
+          <p class="results-summary">OpenVGL (Ours) matches or outperforms state-of-the-art models across a wide range of visual geometry tasks, using just 1.25% of VGGT-Ω’s and approximately 4% of DA3’s 3D-labeled sequences, with the full training pipeline requiring less than 27% of VGGT-Ω’s training budget and approximately 56% of DA3-Giant’s reported compute.</p>
           <article class="stage-card result-card">
             <h3>Average performance across datasets</h3>
-            <p>One metric per task, and higher is better in all four. Baselines are ordered by their number of 3D-labeled training sequences, with OpenVGL last. The best and second-best values in each chart are colored.</p>
+            <p>One metric per task, and higher is better in all four. The nine baselines are ordered by their number of 3D-labeled training sequences, with OpenVGL last. The best and second-best values in each chart are colored.</p>
             <div id="fig-results"></div>
           </article>
           <article class="stage-card result-card">
@@ -132,10 +132,10 @@
             <div id="fig-rankings"></div>
           </article>
           <details class="table-view">
-            <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Show the numbers as tables</summary>
+            <summary><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>Show the numbers as a table</summary>
             <div class="table-view-body">
               <div id="results-panel" class="results-panel" role="region" aria-labelledby="table-title"><div class="table-intro"><h3 id="table-title">Average performance across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable results table"><table id="results-table"></table></div></div>
-              <div id="rankings-panel" class="results-panel rankings-panel" role="region" aria-labelledby="rankings-title"><div class="table-intro"><h3 id="rankings-title">Average rankings across datasets</h3></div><div class="table-scroll" tabindex="0" aria-label="Scrollable average rankings"><table id="rankings-table"></table></div></div>
+              <p class="table-note">All methods are evaluated under the same protocol. The best, second-best and third-best values in each column are highlighted.</p>
             </div>
           </details>
         </div>
