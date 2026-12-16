@@ -103,8 +103,9 @@
 
   /* ---------- Results: Table 6 and the average-rank table ---------- */
 
-  /* The bar charts show one higher-is-better metric per task; the spider chart uses all eight columns. */
-  const HEADLINE = [2, 4, 6, 8];       // camera AUC@30 (static, dynamic; the user's choice over AUC@3), depth δ₁.₂₅, geometry F@5%
+  /* The bar charts show one higher-is-better metric per task, the same three as the Stage 2 video; dynamic-scene cameras
+     are left to the spider chart and the table, which use all eight columns. */
+  const HEADLINE = [1, 6, 8];          // static-camera AUC@3, depth δ₁.₂₅, geometry F@5%
   const METRICS = [
     { column: 1, group: 'Static camera', title: 'AUC@3', digits: 2, unit: '%' },
     { column: 2, group: 'Static camera', title: 'AUC@30', digits: 2, unit: '%' },
@@ -130,7 +131,7 @@
     const rows = modelRows(table);
     rows.push(rows.shift());                                  // the nine baselines by 3D-label count, OpenVGL last
     const wrap = el('div', 'bars-ranked');
-    const grid = el('div', 'bars-grid bars-grid-2 bars-results');
+    const grid = el('div', 'bars-grid bars-grid-3 bars-results');
     for (const metric of METRICS.filter(metric => HEADLINE.includes(metric.column))) {
       grid.append(barPanel({
         title: `${metric.group} · ${metric.title}`, digits: metric.digits, unit: metric.unit,

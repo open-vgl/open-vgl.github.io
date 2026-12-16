@@ -409,6 +409,7 @@ thead tr:nth-child(2) th:first-child{position:static;padding-left:16px;box-shado
 
 .bars-grid{display:grid;gap:26px 34px}
 .bars-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bars-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bars-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bars{margin:0;min-width:0;--label:92px}
 .bars figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:10px;font-size:.875rem;line-height:1.4}
@@ -515,3 +516,5 @@ tbody tr:not(.concurrent-row)+tr.concurrent-row td{border-top:1px solid #ccd5e3}
 .table-view-body .table-note{padding:0 6px;border-top:0}
 /* The tagline sits between the teaser video and the abstract */
 .hero-teaser .hero-tagline{margin:4px auto}
+/* Results bars: three panels side by side, stacked once they get too narrow for the model names */
+@media(max-width:1100px){.bars-grid-3{grid-template-columns:minmax(0,1fr)}}
