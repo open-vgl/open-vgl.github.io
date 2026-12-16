@@ -7,8 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src 'self' file:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning</title>
-  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/site.css?v=20261216c">
+  <link rel="stylesheet" href="static/site.css?v=20261216d">
   <script defer src="static/content.js?v=20261215p3"></script>
   <script defer src="static/offline-data.js?v=20261213a"></script>
   <script defer src="static/offline-loader.js?v=20261213a"></script>
@@ -48,10 +47,11 @@
           </p>
           <p class="hero-affiliations"><span><sup>1</sup>Cornell University,</span> <span><sup>2</sup>Carnegie Mellon University</span></p>
           <p class="hero-note"><sup>*</sup>Equal contribution</p>
-          <!-- Paper / Code targets: set the two href values below. -->
+          <!-- Paper / Code / Model targets: set the three href values below. -->
           <div class="hero-actions">
             <a class="hero-button" href="paper.pdf" data-link="paper"><svg class="icon" aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a>
             <a class="hero-button" href="https://github.com/alansong1322/OpenVGL" data-link="code"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Code</a>
+            <a class="hero-button" href="https://huggingface.co/open-vgl/OpenVGL" data-link="model"><svg class="icon" aria-hidden="true"><use href="#icon-cube"/></svg>Model</a>
           </div>
         </div>
         <div class="hero-teaser" id="video">
@@ -87,7 +87,7 @@
     <section class="stage-section section-space" id="pretraining" aria-labelledby="pretraining-title">
       <div class="shell">
         <div class="stage-heading"><p class="eyebrow">Stage 1 · 4M unlabeled video clips</p><h2 id="pretraining-title">Multi-view Pre-training</h2></div>
-        <p class="stage-lede">We pre-train a multi-view transformer on unlabeled video with a single objective, <strong>dense correspondence</strong>, and <strong>no 3D annotations</strong>. The clips come from 13 existing video datasets across four domains, and only their RGB frames are used. The video walks through the data, the objective, how it compares with other pre-training objectives in-domain and zero-shot, and what the features learn.</p>
+        <p class="stage-lede">We pre-train a multi-view model on 4M clips from 13 existing video datasets across four domains, using <strong>dense correspondence prediction</strong> as the sole objective. We use only RGB frames, <strong>without any 3D annotations</strong>. We study the choice of pre-training objective, the effect of pre-training data scale, and how well the learned representations transfer to downstream tasks.</p>
         <video id="pipeline-video" class="teaser-video stage-video" width="1920" height="1080"
           data-src="assets/method/openvgl-pretraining.mp4?v=20261216b" poster="assets/method/pretraining-poster.jpg?v=20261213b"
           controls muted loop playsinline preload="none"
@@ -98,7 +98,7 @@
     <section class="stage-section stage-section-alt section-space" id="training" aria-labelledby="training-title">
       <div class="shell">
         <div class="stage-heading"><p class="eyebrow">Stage 2 · 50K public 3D-labeled sequences</p><h2 id="training-title">Visual Geometry Learning</h2></div>
-        <p class="stage-lede">We keep the pre-trained backbone, replace the correspondence head with a <strong>geometry head</strong> and a <strong>camera head</strong>, and train on <strong>only 50K public 3D-labeled sequences</strong>, about 1.25% of what VGGT-Ω uses. The 3D stage takes 2.6K H100 GPU-hours. The video shows how the backbone is carried over, the 16 public datasets the 50K sequences come from, how the final model compares with nine recent models on cameras, depth and 3D geometry, and two of its reconstructions next to VGGT-Ω's.</p>
+        <p class="stage-lede">We adapt the pre-trained multi-view model for visual geometry prediction by replacing the correspondence head with a <strong>geometry head</strong> and a <strong>camera head</strong>. We train on <strong>only 50K 3D-labeled sequences</strong> from 16 publicly available datasets, using 2.6K H100 GPU-hours. Despite using substantially less 3D-labeled data, OpenVGL achieves competitive performance with recent state-of-the-art models across camera pose estimation, depth prediction, and 3D reconstruction.</p>
         <video id="training-video" class="teaser-video stage-video" width="1920" height="1080"
           data-src="assets/method/openvgl-training.mp4?v=20261216d" poster="assets/method/training-poster.jpg?v=20261213a"
           controls muted loop playsinline preload="none" aria-label="Visual geometry learning: the pre-trained backbone carried into the 3D model, the 16 public datasets behind the 50K training sequences compared with the data other models use, the final model compared with nine recent models on camera pose, depth and 3D geometry, and two reconstructions shown next to VGGT-Ω's."></video>
