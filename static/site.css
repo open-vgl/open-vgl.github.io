@@ -385,7 +385,7 @@ thead tr:nth-child(2) th:first-child{position:static;padding-left:16px;box-shado
 .stage-section-alt{background:var(--pale);border-block:1px solid #eaf0fa}
 .stage-heading{margin-bottom:34px}
 .stage-heading .eyebrow{margin-bottom:12px}
-.stage-lede{max-width:54rem;margin:-6px 0 30px;color:#4c586e;font-size:1.0625rem;line-height:1.8}
+.stage-lede{margin:-6px 0 30px;color:#4c586e;font-size:1.0625rem;line-height:1.8}
 .stage-lede strong{color:var(--ink);font-weight:650}
 .stage-video{border:1px solid var(--line);box-shadow:0 22px 55px -34px #25467d55}
 .stage-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px;align-items:center;margin-bottom:44px}

@@ -56226,6 +56226,7 @@ class PointCloudViewer {
     });
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(this.viewport);
+    if (this.host.id === 'gallery-stage') window.openVGLGalleryCameras?.(this, THREE);
     this.resize();
     this.options.onReady?.(this);
     if (this.meta.cameras && !this.options.hideControls) {
